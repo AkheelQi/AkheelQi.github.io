@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site-shell";
-import { WeeklyAiPulse } from "@/components/weekly-ai-pulse";
 import { MusicChip } from "@/components/music-chip";
 import {
   Bookshelf,
@@ -9,13 +8,12 @@ import {
   DeskMonitor,
   PixelPerson,
   PlantPot,
-  Sofa,
 } from "@/components/pixel-sprites";
 import { albums, aiQuotes, site } from "@/data/site";
 
 export const Route = createFileRoute("/home")({ component: Home });
 
-const ROOMS = ["bio", "gear", "books", "guestbook", "activity"] as const;
+const ROOMS = ["bio", "gear", "books", "activity"] as const;
 type RoomId = (typeof ROOMS)[number];
 const VISITED_KEY = "hq-rooms-visited";
 
@@ -57,49 +55,10 @@ function RoomPlaque({ label, badge }: { label: string; badge?: string | number }
   );
 }
 
-function WelcomeModal({ onClose }: { onClose: () => void }) {
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
-      <div className="pixel-panel relative w-full max-w-md p-5">
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close welcome note"
-          className="bevel-ghost absolute right-3 top-3 flex size-9 items-center justify-center text-base"
-        >
-          ×
-        </button>
-        <p className="font-display text-lg font-semibold tracking-[0.1em]">WELCOME TO AKHEEL HQ</p>
-        <div className="mt-4 border-2 border-outline bg-white px-3 py-2 shadow-[3px_3px_0_#101018]">
-          <p className="text-sm text-outline">
-            Heyyy 👋 this is the office. Every room is a page — tap one to walk in. The board up
-            top lists the builds, and the neon is non-negotiable.
-          </p>
-        </div>
-        <div className="mt-3 inline-block border-2 border-outline bg-white px-3 py-1 shadow-[3px_3px_0_#101018]">
-          <span className="font-display text-sm tracking-[0.3em]">• • •</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function Home() {
   const { visited, mark } = useVisitedRooms();
   // The training platform stays on /projects but is off the HQ wall board.
   const boardAlbums = albums.filter((a) => a.slug !== "training");
-  const [welcome, setWelcome] = useState(false);
-  useEffect(() => {
-    try {
-      if (!window.sessionStorage.getItem("hq-welcomed")) {
-        setWelcome(true);
-        window.sessionStorage.setItem("hq-welcomed", "1");
-      }
-    } catch {
-      /* ignore */
-    }
-  }, []);
-
   const room = (id: RoomId) => ({
     onClick: () => mark(id),
   });
@@ -228,24 +187,6 @@ function Home() {
             </div>
           </Link>
 
-          {/* GUESTBOOK */}
-          <Link
-            to="/guestbook"
-            {...room("guestbook")}
-            className="room tile-floor block min-h-48 p-3 no-underline"
-          >
-            <RoomPlaque label="LOUNGE · GUESTBOOK" />
-            <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
-              <Sofa className="w-24 sm:w-28" />
-              <div className="relative">
-                <span className="pixel-tag absolute -top-8 right-0 whitespace-nowrap text-2xs">
-                  sign the book!
-                </span>
-                <PixelPerson className="w-8" shirt="#2f8a63" />
-              </div>
-            </div>
-          </Link>
-
           {/* ACTIVITY — life story archive (wide room fills the grid) */}
           <Link
             to="/activity"
@@ -292,31 +233,25 @@ function Home() {
         </div>
       </div>
 
-      {/* ── DISPATCHES BELOW THE MAP ── */}
-      <div className="mt-10 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-        <section>
-          <WeeklyAiPulse />
-        </section>
-        <section>
-          <article className="pixel-panel p-5">
-            <p className="font-display text-2xs tracking-[0.3em] text-[#8a6b16]">
-              WISDOM OF THE MACHINE
-            </p>
-            <ul className="mt-3 space-y-3">
-              {aiQuotes.map((q) => (
-                <li key={q.text} className="border-t-2 border-outline/15 pt-3 first:border-0 first:pt-0">
-                  <blockquote className="text-sm leading-relaxed text-outline">“{q.text}”</blockquote>
-                  <p className="mt-1.5 text-right font-display text-2xs tracking-[0.14em] text-[#8d8672]">
-                    — {q.source}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </article>
-        </section>
-      </div>
+      {/* ── WISDOM OF THE MACHINE ── */}
+      <section className="mt-10">
+        <article className="pixel-panel mx-auto max-w-4xl p-5 sm:p-7">
+          <p className="font-display text-2xs tracking-[0.3em] text-[#8a6b16]">
+            WISDOM OF THE MACHINE
+          </p>
+          <ul className="mt-3 space-y-3">
+            {aiQuotes.map((q) => (
+              <li key={q.text} className="border-t-2 border-outline/15 pt-3 first:border-0 first:pt-0">
+                <blockquote className="text-sm leading-relaxed text-outline">“{q.text}”</blockquote>
+                <p className="mt-1.5 text-right font-display text-2xs tracking-[0.14em] text-[#8d8672]">
+                  — {q.source}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </article>
+      </section>
 
-      {welcome ? <WelcomeModal onClose={() => setWelcome(false)} /> : null}
     </SiteShell>
   );
 }

@@ -76,6 +76,66 @@ export function DeskMonitor({ className = "" }: SpriteProps) {
   );
 }
 
+export function PunchingBag({ className = "" }: SpriteProps) {
+  return (
+    <svg viewBox="0 0 24 18" className={`pixel-sprite ${className}`} aria-hidden>
+      <rect x="11" y="0" width="2" height="3" fill="#101018" />
+      <rect x="9" y="2" width="6" height="1" fill="#6b4423" />
+      <rect x="9" y="3" width="6" height="8" fill="#c0392b" />
+      <rect x="10" y="11" width="4" height="2" fill="#8b2f27" />
+      <rect x="5" y="5" width="4" height="3" fill="#2b2118" />
+      <rect x="4" y="8" width="6" height="5" fill="#e8643f" />
+      <rect x="2" y="8" width="3" height="2" fill="#e8b088" />
+      <rect x="0" y="7" width="3" height="2" fill="#e8b088" />
+      <rect x="5" y="13" width="2" height="4" fill="#3a4258" />
+      <rect x="8" y="13" width="2" height="4" fill="#3a4258" />
+      <rect x="4" y="16" width="3" height="2" fill="#101018" />
+      <rect x="8" y="16" width="3" height="2" fill="#101018" />
+      <rect x="15" y="6" width="2" height="1" fill="#faa629" />
+      <rect x="17" y="5" width="2" height="1" fill="#faa629" />
+    </svg>
+  );
+}
+
+export function BookReader({ className = "" }: SpriteProps) {
+  return (
+    <svg viewBox="0 0 26 18" className={`pixel-sprite ${className}`} aria-hidden>
+      <rect x="5" y="3" width="5" height="3" fill="#2b2118" />
+      <rect x="5" y="6" width="5" height="4" fill="#e8b088" />
+      <rect x="3" y="10" width="10" height="4" fill="#5aa0e6" />
+      <rect x="2" y="12" width="3" height="2" fill="#e8b088" />
+      <rect x="11" y="11" width="3" height="2" fill="#e8b088" />
+      <rect x="5" y="14" width="2" height="3" fill="#3a4258" />
+      <rect x="10" y="14" width="2" height="3" fill="#3a4258" />
+      <rect x="4" y="16" width="3" height="2" fill="#101018" />
+      <rect x="10" y="16" width="3" height="2" fill="#101018" />
+      <rect x="13" y="9" width="7" height="5" fill="#fff7e3" />
+      <rect x="16" y="9" width="1" height="5" fill="#c79b6a" />
+      <rect x="14" y="10" width="2" height="1" fill="#b87333" />
+      <rect x="17" y="11" width="2" height="1" fill="#b87333" />
+    </svg>
+  );
+}
+
+export function SleepingPerson({ className = "" }: SpriteProps) {
+  return (
+    <svg viewBox="0 0 28 18" className={`pixel-sprite ${className}`} aria-hidden>
+      <rect x="1" y="9" width="26" height="6" fill="#5a3a1c" />
+      <rect x="2" y="7" width="6" height="3" fill="#fff7e3" />
+      <rect x="8" y="6" width="8" height="5" fill="#e8643f" />
+      <rect x="16" y="8" width="6" height="4" fill="#e8b088" />
+      <rect x="21" y="9" width="4" height="3" fill="#2b2118" />
+      <rect x="18" y="10" width="1" height="1" fill="#101018" />
+      <rect x="23" y="8" width="2" height="1" fill="#101018" />
+      <rect x="1" y="15" width="26" height="2" fill="#b87333" />
+      <rect x="5" y="17" width="2" height="1" fill="#101018" />
+      <rect x="22" y="17" width="2" height="1" fill="#101018" />
+      <rect x="24" y="2" width="2" height="2" fill="#ffc23d" />
+      <rect x="26" y="0" width="2" height="2" fill="#ffc23d" />
+    </svg>
+  );
+}
+
 export function Bookshelf({ className = "" }: SpriteProps) {
   const rowA = [
     ["#e8643f", 6], ["#ffc23d", 7], ["#2f8a63", 5],

@@ -2,7 +2,7 @@ export const site = {
   name: "Muhammed Akheel L C",
   shortName: "AKHEEL",
   title: "Cybersecurity Researcher",
-  motto: "Build/Hack/Secure and Automate!",
+  motto: "Build, Hack, Secure!",
   tagline: "An absurd being.",
   location: "Kerala, India",
   email: "muhammedakheelqi@gmail.com",
@@ -14,6 +14,14 @@ export const site = {
     "Pentesting, vulnerability research, bug bounty, and SOC operations — with a taste for automation, SIEM, and teaching people how the tricks actually work. Responsible disclosures to NASA, EC-Council, Yahoo, DeHaat and more.",
 } as const;
 
+export const companies = [
+  { name: "Yahoo", logo: "logos/yahoo.jpeg" },
+  { name: "LG Electronics", logo: "logos/lg.jpg" },
+  { name: "DeHaat", logo: "logos/dehaat.png" },
+  { name: "EC-Council", logo: "logos/ec-council.png" },
+  { name: "NASA", logo: "logos/nasa.png" },
+] as const;
+
 export const nav = [
   { to: "/home", label: "HOME" },
   { to: "/bio", label: "BIO" },
@@ -21,8 +29,6 @@ export const nav = [
   { to: "/activity", label: "ACTIVITY" },
   { to: "/gear", label: "GEAR" },
   { to: "/books", label: "BOOKS", badge: "NEW" },
-  { to: "/guestbook", label: "GUESTBOOK" },
-  { to: "/contact", label: "CONTACT" },
 ] as const;
 
 export const portraits = [
@@ -317,7 +323,6 @@ export type ActivityPost = {
   video?: string;
   likes?: number;
 };
-
 export const postKindLabels: Record<PostKind, string> = {
   blog: "BLOG",
   paper: "PAPER",
@@ -427,7 +432,7 @@ export const news = [
   {
     date: "SEP 2026",
     headline: "Official site goes live — gold vinyl edition",
-    body: "The webmaster finally finished the frames. Guestbook is open. Let us Chat",
+    body: "The webmaster finally finished the frames. The board is open. Let us chat.",
   },
   {
     date: "2026",
@@ -476,27 +481,3 @@ export const mood = {
   youtubeId: "n5h0qHwNrHk",
   quote: "It wears her out.",
 };
-
-export const seedGuestbook = [
-  {
-    id: "seed-1",
-    name: "root",
-    location: "127.0.0.1",
-    message: "nice site dude. the gold is almost illegal. don't pad the xss.",
-    at: Date.UTC(2026, 8, 12),
-  },
-  {
-    id: "seed-2",
-    name: "laya",
-    location: "the upside down",
-    message: "he built me a decision engine and called it a bandmate. 10/10 would hunt again.",
-    at: Date.UTC(2026, 8, 18),
-  },
-  {
-    id: "seed-3",
-    name: "netscape_user",
-    location: "Calicut",
-    message: "first!!! best viewed at 800x600. signed, a person who still has a webring.",
-    at: Date.UTC(2026, 8, 20),
-  },
-] as const;

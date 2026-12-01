@@ -1,31 +1,12 @@
-import { useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { useState, type ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
 import { nav, site } from "@/data/site";
 import { SparkleCursor } from "@/components/sparkle-cursor";
-import { SpinningBadge } from "@/components/spinning-badge";
 import { VisitorCounter } from "@/components/visitor";
 import { MoodPopup } from "@/components/mood-popup";
-import { moodToggle } from "@/lib/mood-player";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const navigate = useNavigate();
-  const clickTimer = useRef<number | undefined>(undefined);
-
-  const onHeadClick = (e: MouseEvent) => {
-    if (clickTimer.current !== undefined) {
-      window.clearTimeout(clickTimer.current);
-      clickTimer.current = undefined;
-      void navigate({ to: "/home" });
-      return;
-    }
-    e.preventDefault();
-    clickTimer.current = window.setTimeout(() => {
-      clickTimer.current = undefined;
-      moodToggle();
-    }, 300);
-  };
-
   return (
     <div className="relative min-h-screen">
       <SparkleCursor />
@@ -38,13 +19,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <p className="mt-2 text-center font-display text-xs tracking-[0.3em] text-muted">
           {site.motto}
         </p>
-        <div
-          onClick={onHeadClick}
-          title="click for music — double-click for home"
-          className="mx-auto mt-4 w-fit cursor-pointer touch-manipulation select-none"
-        >
-          <SpinningBadge className="size-16 sm:size-20" />
-        </div>
         <hr className="gold-rule mx-auto mt-4 max-w-3xl" />
 
         <nav className="mt-4 hidden flex-wrap items-center justify-center gap-2 sm:flex">
@@ -91,22 +65,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <div className="relative z-20 mx-auto mt-4 max-w-6xl overflow-hidden border-y-3 border-outline bg-cream">
-        <div className="marquee-track flex w-max gap-16 py-2 font-display text-xs tracking-[0.18em] text-outline whitespace-nowrap">
-          {Array.from({ length: 2 }).map((_, k) => (
-            <p key={k} className="flex gap-16 px-8">
-              <span>WELCOME TO AKHEEL HQ — {site.tagline.toUpperCase()}</span>
-              <span className="text-oxblood">▚▚</span>
-              <span>AN ABSURD GO GETTER</span>
-              <span className="text-oxblood">▚▚</span>
-              <span>HOPE YOU FIND'S ME WELL</span>
-              <span className="text-oxblood">▚▚</span>
-              <span>SIGN THE GUESTBOOK · DO NOT XSS THE COUNTER</span>
-            </p>
-          ))}
-        </div>
-      </div>
-
       <main className="relative z-20 mx-auto max-w-6xl px-4 py-8 sm:px-6">{children}</main>
 
       <footer className="site-footer relative z-20 mx-auto max-w-6xl px-4 pb-10 sm:px-6">
@@ -114,7 +72,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div className="flex flex-col items-center gap-4 text-center">
           <VisitorCounter />
           <p className="max-w-xl text-xs leading-snug text-muted">
-            Unauthorized vulnerability testing of this guestbook is still unauthorized.
+            Build/Hack/Secure and Automate — responsibly.
           </p>
         </div>
       </footer>

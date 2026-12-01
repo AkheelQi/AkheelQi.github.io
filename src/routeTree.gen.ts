@@ -13,9 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ActivityRouteImport } from './routes/activity'
 import { Route as BioRouteImport } from './routes/bio'
 import { Route as BooksRouteImport } from './routes/books'
-import { Route as ContactRouteImport } from './routes/contact'
 import { Route as GearRouteImport } from './routes/gear'
-import { Route as GuestbookRouteImport } from './routes/guestbook'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as ProjectsRouteImport } from './routes/projects'
 
@@ -39,19 +37,9 @@ const BooksRoute = BooksRouteImport.update({
   path: '/books',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const GearRoute = GearRouteImport.update({
   id: '/gear',
   path: '/gear',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GuestbookRoute = GuestbookRouteImport.update({
-  id: '/guestbook',
-  path: '/guestbook',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HomeRoute = HomeRouteImport.update({
@@ -70,9 +58,7 @@ export interface FileRoutesByFullPath {
   '/activity': typeof ActivityRoute
   '/bio': typeof BioRoute
   '/books': typeof BooksRoute
-  '/contact': typeof ContactRoute
   '/gear': typeof GearRoute
-  '/guestbook': typeof GuestbookRoute
   '/home': typeof HomeRoute
   '/projects': typeof ProjectsRoute
 }
@@ -81,9 +67,7 @@ export interface FileRoutesByTo {
   '/activity': typeof ActivityRoute
   '/bio': typeof BioRoute
   '/books': typeof BooksRoute
-  '/contact': typeof ContactRoute
   '/gear': typeof GearRoute
-  '/guestbook': typeof GuestbookRoute
   '/home': typeof HomeRoute
   '/projects': typeof ProjectsRoute
 }
@@ -93,44 +77,23 @@ export interface FileRoutesById {
   '/activity': typeof ActivityRoute
   '/bio': typeof BioRoute
   '/books': typeof BooksRoute
-  '/contact': typeof ContactRoute
   '/gear': typeof GearRoute
-  '/guestbook': typeof GuestbookRoute
   '/home': typeof HomeRoute
   '/projects': typeof ProjectsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/activity'
-    | '/bio'
-    | '/books'
-    | '/contact'
-    | '/gear'
-    | '/guestbook'
-    | '/home'
-    | '/projects'
+    '/' | '/activity' | '/bio' | '/books' | '/gear' | '/home' | '/projects'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/activity'
-    | '/bio'
-    | '/books'
-    | '/contact'
-    | '/gear'
-    | '/guestbook'
-    | '/home'
-    | '/projects'
+  to: '/' | '/activity' | '/bio' | '/books' | '/gear' | '/home' | '/projects'
   id:
     | '__root__'
     | '/'
     | '/activity'
     | '/bio'
     | '/books'
-    | '/contact'
     | '/gear'
-    | '/guestbook'
     | '/home'
     | '/projects'
   fileRoutesById: FileRoutesById
@@ -140,9 +103,7 @@ export interface RootRouteChildren {
   ActivityRoute: typeof ActivityRoute
   BioRoute: typeof BioRoute
   BooksRoute: typeof BooksRoute
-  ContactRoute: typeof ContactRoute
   GearRoute: typeof GearRoute
-  GuestbookRoute: typeof GuestbookRoute
   HomeRoute: typeof HomeRoute
   ProjectsRoute: typeof ProjectsRoute
 }
@@ -177,25 +138,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BooksRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/gear': {
       id: '/gear'
       path: '/gear'
       fullPath: '/gear'
       preLoaderRoute: typeof GearRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/guestbook': {
-      id: '/guestbook'
-      path: '/guestbook'
-      fullPath: '/guestbook'
-      preLoaderRoute: typeof GuestbookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/home': {
@@ -220,9 +167,7 @@ const rootRouteChildren: RootRouteChildren = {
   ActivityRoute: ActivityRoute,
   BioRoute: BioRoute,
   BooksRoute: BooksRoute,
-  ContactRoute: ContactRoute,
   GearRoute: GearRoute,
-  GuestbookRoute: GuestbookRoute,
   HomeRoute: HomeRoute,
   ProjectsRoute: ProjectsRoute,
 }
