@@ -34,8 +34,6 @@ const ROUTES = [
   "/activity",
   "/gear",
   "/books",
-  "/guestbook",
-  "/contact",
 ];
 
 /** Client build output — vercel preset writes it here. */
