@@ -446,10 +446,9 @@
     left: 1.25rem;
     z-index: 20;
     display: none;
-    width: 5rem;
+    width: 9.25rem;
     transform: translateY(-45%);
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.45rem;
     padding: 0.55rem;
     border: 3px solid var(--color-outline);
@@ -458,10 +457,11 @@
   }
 
   .company-logo-dock p {
+    grid-column: 1 / -1;
     margin: 0 0 0.2rem;
     color: var(--color-gold-bright);
     font-family: var(--font-display);
-    font-size: 0.45rem;
+    font-size: 0.5rem;
     letter-spacing: 0.12em;
     line-height: 1.4;
     text-align: center;
@@ -469,7 +469,7 @@
 
   .company-logo-dock img {
     display: block;
-    width: 3.5rem;
+    width: 100%;
     height: 2.2rem;
     border: 2px solid var(--color-outline);
     background: var(--color-cream);
@@ -479,7 +479,7 @@
 
   @media (min-width: 1100px) {
     .company-logo-dock {
-      display: flex;
+      display: grid;
     }
   }
 

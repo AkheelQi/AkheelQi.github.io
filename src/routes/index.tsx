@@ -71,7 +71,7 @@ function Splash() {
       </div>
 
       <aside className="company-logo-dock" aria-label="Companies where Akheel reported security findings">
-        <p>DISCLOSURE<br />CREDITS</p>
+        <p>Companies<br />I&apos;ve Hacked</p>
         {companies.map((company) => (
           <img
             key={company.name}

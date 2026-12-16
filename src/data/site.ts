@@ -20,6 +20,7 @@ export const companies = [
   { name: "DeHaat", logo: "logos/dehaat.png" },
   { name: "EC-Council", logo: "logos/ec-council.png" },
   { name: "NASA", logo: "logos/nasa.png" },
+  { name: "Microsoft", logo: "logos/microsoft.svg" },
 ] as const;
 
 export const nav = [
